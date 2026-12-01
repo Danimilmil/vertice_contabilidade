@@ -25,10 +25,9 @@ $$('.faq details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('.fa
 const links=$$('#main-nav a[href^="#"]:not(.btn)');
 const so=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&links.forEach(a=>a.classList.toggle('act',a.hash==='#'+e.target.id))),{rootMargin:'-45% 0px -50% 0px'});
 ['topo','sobre','solucoes','jornada','diferenciais','faq','contato'].forEach(id=>so.observe($('#'+id)));
-/* progresso e parallax de rolagem */
-const bar=$('.progress'),glow=$('.hero-glow'),bgc=$('#bg'),shapes=$$('.shape'),orbs=$$('.orbit');
-function onScroll(){const h=document.documentElement;bar.style.transform=`scaleX(${scrollY/Math.max(1,h.scrollHeight-innerHeight)})`;
- if(calm)return;if(scrollY<innerHeight){glow.style.translate=`0 ${scrollY*.25}px`;bgc.style.translate=`0 ${scrollY*.1}px`;shapes.forEach((s,i)=>s.style.translate=`0 ${scrollY*(.18+i*.1)}px`)}}
+/* parallax de rolagem */
+const glow=$('.hero-glow'),bgc=$('#bg'),shapes=$$('.shape'),orbs=$$('.orbit');
+function onScroll(){if(calm)return;if(scrollY<innerHeight){glow.style.translate=`0 ${scrollY*.25}px`;bgc.style.translate=`0 ${scrollY*.1}px`;shapes.forEach((s,i)=>s.style.translate=`0 ${scrollY*(.18+i*.1)}px`)}}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 /* brilho que segue o cursor (toque: pisca onde tocou) */
 const cg=$('.cursor-glow');let gx=-500,gy=-500,tx=gx,ty=gy,gon=false;
